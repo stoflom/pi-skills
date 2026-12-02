@@ -8,7 +8,6 @@
     xmlns:darktable="http://darktable.sf.net/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
     xmlns:lr="http://ns.adobe.com/lightroom/1.0/"
-   exif:DateTimeOriginal="2023:02:16 17:32:01.639"
    xmpMM:DerivedFrom="IMGP3521.PEF"
    xmp:Rating="1"
    darktable:import_timestamp="63917563220002978"
@@ -305,16 +304,6 @@
       darktable:blendop_params="gz08eJxjZmBgYGZgYJBggIETTiDySEpvFkyElQENXF+8hxFdDAwa7CF4pPKpC/7///8fRAMA4x8hYA=="/>
     </rdf:Seq>
    </darktable:history>
-   <dc:creator>
-    <rdf:Seq>
-     <rdf:li>C Lombard</rdf:li>
-    </rdf:Seq>
-   </dc:creator>
-   <dc:rights>
-    <rdf:Alt>
-     <rdf:li xml:lang="x-default">C Lombard</rdf:li>
-    </rdf:Alt>
-   </dc:rights>
    <dc:subject>
     <rdf:Bag>
      <rdf:li>K-3 Mark III</rdf:li>

@@ -30,37 +30,38 @@ To use this skill, import the `FirefoxTester` class from the local skill directo
 
 ```python
 import sys
-import os
 
-# Add the skill directory to sys.path to allow importing
-skill_path = "/home/stoflom/.pi/agent/skills/firefox-testing"
+# Pi tells you where this skill lives — put that directory on sys.path (do not
+# hardcode a path you have not verified). Example pattern:
+skill_path = "<skill directory, as reported to you by Pi>"
 if skill_path not in sys.path:
     sys.path.append(skill_path)
 
 from firefox_tester import FirefoxTester
-from selenium.webdriver.common.by import By
 
 def run_test():
     with FirefoxTester(headless=True) as tester:
         # 1. Navigate to a site
         tester.navigate("https://example.com")
-        
+
         # 2. Check title
         title = tester.get_title()
         print(f"Page title is: {title}")
         assert "Example Domain" in title
-        
-        # 3. Take a screenshot
+
+        # 3. Take a viewport screenshot
         tester.screenshot("example_domain.png")
-        
+
         # 4. Find and interact with elements (if any)
         # ...
-        
+
         print("Test completed successfully!")
 
 if __name__ == "__main__":
     run_test()
 ```
+
+Note: `screenshot()` captures the **viewport only**, not the full scrollable page.
 
 ## Troubleshooting
 

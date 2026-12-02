@@ -267,7 +267,7 @@ class FirefoxTester:
 
     def scroll_by(self, x, y):
         """Scroll the page by the specified pixel amounts."""
-        self.execute_script(f"window.scrollBy({x}, {y});")
+        self.execute_script("window.scrollBy(arguments[0], arguments[1]);", float(x), float(y))
         time.sleep(0.1)
 
     def scroll_to_top(self):
@@ -283,7 +283,7 @@ class FirefoxTester:
     # ── Screenshot ─────────────────────────────────────────────────
 
     def screenshot(self, filename):
-        """Take a full-page screenshot."""
+        """Take a screenshot of the current viewport (not the full scrollable page)."""
         print(f"Taking screenshot: {filename}")
         self.driver.save_screenshot(filename)
 
@@ -353,16 +353,6 @@ class FirefoxTester:
         """Simple sleep/poll (no-op wait)."""
         print(f"Waiting {seconds} seconds...")
         time.sleep(seconds)
-
-    # ── Low-level access ───────────────────────────────────────────
-
-    @property
-    def driver(self):
-        return self._driver
-
-    @driver.setter
-    def driver(self, value):
-        self._driver = value
 
 
 if __name__ == "__main__":

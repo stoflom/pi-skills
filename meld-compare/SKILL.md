@@ -26,28 +26,53 @@ sudo pacman -S meld      # Arch
 meld /path/to/file1 /path/to/file2
 ```
 
-### Compare Working Directory to Git Version
+### Compare a File With a Git Version
 
-If you have uncommitted changes to a file:
+Git history can be written to a temp file (verified working), compared with
+`meld`, and cleaned up:
+
 ```bash
-meld <file> <(git show HEAD~1:<file>)
+TMP=$(mktemp)
+git show HEAD:<file> > "$TMP"
+meld "$TMP" <file>   # or: meld <file> "$TMP"
+rm -f "$TMP"
 ```
 
-### Compare Two Git Stages
+For staged vs HEAD:
 
 ```bash
-meld <(git show HEAD:<file>) <(git show :<file>)
+TMP1=$(mktemp); TMP2=$(mktemp)
+git show HEAD:<file> > "$TMP1"
+git show :<file>    > "$TMP2"
+meld "$TMP1" "$TMP2"
+rm -f "$TMP1" "$TMP2"
 ```
 
-### Compare File with Git HEAD
+Note: `meld` needs real, seekable files — do not rely on bash process-substitution
+paths (`/dev/fd/NN`) as comparison targets; they will not open reliably.
+
+### Compare Folders
 
 ```bash
-meld <(git show HEAD:<file>) /path/to/file
+meld <dir1> <dir2>          # folder comparison, recursive
+```
+
+### Compare With a Blank Pane
+
+The special argument `@blank` may be used instead of a `<file>` argument:
+
+```bash
+meld @blank <file>            # file against empty pane
+```
+
+### Save a Merge Result
+
+```bash
+meld file1 file2 -o merged_output.txt
 ```
 
 ## Tips
 
+- `meld --help` lists the supported options (`-L` label, `-n` new tab, `-o` output file, `--auto-merge`, `--diff`, ...). There is **no CLI filter flag**; filtering in folder comparisons is done via Meld's File Filters in the Preferences dialog.
 - Meld can be configured via `~/.config/meld/meldpreferences.xml`
-- Use `meld --help` for additional options
 - Works best with text files (code, configs, logs)
-- Supports filtering with `-l` flag: `meld -l "*.txt"`

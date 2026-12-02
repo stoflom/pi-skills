@@ -104,12 +104,14 @@ Reference example: `IMGP3521.PEF.xmp` (shipped alongside this skill). Structure:
 
 - `<darktable:history>` is an `rdf:Seq` of `rdf:li` with attrs: `num`, `operation`, `enabled`,
   `modversion`, `params`, `multi_name`, `multi_priority`, `blendop_params`.
-- **`params` is either plain hex OR `gzNN<base64>`** where `NN` is the uncompressed length in hex and
-  the payload is **zlib** (0x78 0x9c magic), NOT gzip. Use `zlib.decompress`, not `gzip.decompress`.
+- **`params` is either plain hex OR `gzNN<base64>`** where `NN` is the two-digit decimal compression
+  factor (1–99) used as an uncompress-buffer-size heuristic, **not** a length. The payload is the
+  **zlib**-compressed bytes (0x78 0x9c magic — NOT gzip), base64-encoded. Use `zlib.decompress`,
+  not `gzip.decompress`.
   ```python
   import base64, zlib
   if p.startswith('gz'):
-      n = int(p[2:4], 16); data = zlib.decompress(base64.b64decode(p[4:]))[:n]
+      data = zlib.decompress(base64.b64decode(p[4:]))
   else:
       data = bytes.fromhex(p)
   ```
@@ -117,7 +119,8 @@ Reference example: `IMGP3521.PEF.xmp` (shipped alongside this skill). Structure:
 - **`multi_name` = applied preset** — built-ins worth knowing: atrous `"Sharpen"`, `"Denoise"`,
   `"sharpen-slightly"`; channelmixerrgb/exposure/sigmoid `"_builtin_scene-referred default"`;
   flip `"_builtin_auto"`. Empty-override blobs are fine (e.g. agx with 2B blob = defaults).
-- `masks_history` section: `mask_type=2` = drawn/AI object masks (base64+gzip point data),
+- `masks_history` section: `mask_type=2` = drawn/AI object masks (same `gzNN<base64>` zlib-compressed
+  point data as `params`),
   `mask_type=4` = groups (AI object groups, "Birds", "group \`contrast equalizer • Sharpen\'").
 - Typical real dev order seen: rawprepare → demosaic → colorout → highlights → channelmixerrgb
   (scene-referred) → exposure → flip(auto) → sigmoid → atrous → colorbalancergb → colorin →
