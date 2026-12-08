@@ -1,6 +1,6 @@
 ---
 name: gh
-description: Use the GitHub CLI (gh) to manage issues, PRs, repos, releases, labels, and Actions — with correct flags, JSON output, and common gotchas. Use when a task involves GitHub: issues, pull requests, repositories, CI runs, labels, or API calls.
+description: "Use the GitHub CLI (gh) to manage issues, PRs, repos, releases, labels and Actions - with correct flags, JSON output and common gotchas. Use when a task involves GitHub issues, pull requests, repositories, CI runs, labels or API calls."
 ---
 
 # GitHub CLI (`gh`)
