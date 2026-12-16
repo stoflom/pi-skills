@@ -4,7 +4,9 @@ Custom Pi coding agent skills.
 
 ## Layout
 
-This repo holds the **generic, canonical sources** of the installed skills.
+This repo holds the **generic, canonical sources** of the installed skills
+(sanitized — no usernames/paths/tokens; see [AGENTS.md](AGENTS.md) for the
+edit → copy → de-sanitize workflow).
 The installed copies live in `~/.pi/agent/skills/<name>/` and are the
 machine-specific versions Pi actually loads (real paths, machine config).
 When changing a skill:
