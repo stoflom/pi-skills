@@ -26,8 +26,9 @@ By default output is plain line-based text. For parsing/filtering:
   discover which fields a command supports.
 - After `--json`, add `--jq '<query>'` (jq syntax, no jq install needed) or
   `--template '<go template>'` to select/reshape/transform data.
-- `--jq`/`--template` require `--json` with an explicit field list.
-- `gh api` supports the same flags plus `--paginate` / `--slurp` for multi-page results.
+- `--jq`/`--template` require `--json` with an explicit field list on list/view commands.
+- `gh api` accepts `--jq`/`--template` on its own (no `--json` needed), plus
+  `--paginate` / `--slurp` for multi-page results.
 
 Example:
 
@@ -53,7 +54,7 @@ gh pr list --json number,title,reviewDecision --template '{{range .}}#{{.number}
 - **Labels** — `gh label list|create|edit|delete|clone`. Note `gh label` exists; it is not
   `gh issue edit --add-label` for bulk editing (that's fine, but prefer `label` for label management).
 - **Repos & releases** — `gh repo view|clone|create`, `gh release list|create|edit|view`.
-- **Search** — `gh search issues|prs|repos|code|commits|users|orgs`. Use `--` before the query
+- **Search** — `gh search issues|prs|repos|code|commits`. Use `--` before the query
   when the query contains leading hyphens (e.g. `gh search issues -- "repo:owner/name -label:bug"`).
 - **API fallback** — `gh api <endpoint>` for anything not covered by a wrapper command
   (custom v3 paths, GraphQL via `gh api graphql`). Endpoint placeholders `{owner}`, `{repo}`,
@@ -71,6 +72,10 @@ Some commands are preview and may change without notice: `gh skill`, `gh discuss
 - **Interactivity**: commands like `issue create`, `pr create`, `pr merge` prompt without flags.
   In automation pass all flags (`--title`, `--body`, `--label`, `--head`, `--base`) and add
   `--yes`/`--confirm` or `--admin` only when appropriate — read the command's help first.
+- **Body quoting**: `-b "..."` is expanded by the shell before gh sees it — `!` triggers
+  history expansion in interactive bash, `$`/backticks substitute, and unquoted `*` globs.
+  For multi-line or special-character bodies use `--body-file <path>`, or `--body-file -`
+  with a heredoc/stdin.
 - **Repo context**: without `-R`, everything targets the cwd repo. In scripts, set
   `GH_REPO` or pass `-R owner/repo` explicitly.
 - **`--json` fields**: omitting the field list is the discovery mechanism; an unknown field
