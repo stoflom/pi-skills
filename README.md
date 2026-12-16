@@ -4,20 +4,11 @@ Custom Pi coding agent skills.
 
 ## Layout
 
-This repo holds the **generic, canonical sources** of the installed skills
-(sanitized — no usernames/paths/tokens; see [AGENTS.md](AGENTS.md) for the
-edit → copy → de-sanitize workflow).
-The installed copies live in `~/.pi/agent/skills/<name>/` and are the
-machine-specific versions Pi actually loads (real paths, machine config).
-When changing a skill:
-
-1. Edit here (keeping placeholders — `<user>`, `<skill directory>`, ... — where the
-   machine-specific value would go).
-2. Copy the changed files into `~/.pi/agent/skills/<name>/`.
-3. In a running Pi session, `/reload` (or restart) for the new skill to load.
-
-The installed copies are not symlinks; keep the two in sync by hand (or with
-a sync script — the check is simply `diff -qr`).
+`~/.pi/agent/skills` is a **symlink to this repo**, so this repo *is* the
+installed skills directory: edit here and Pi picks it up (`/reload` or restart
+for a running session). All skills are machine-agnostic — `~`/`$HOME`/`$USER`,
+no usernames or absolute home paths; truly machine-specific values go in an
+untracked `.env`. See [AGENTS.md](AGENTS.md) for the full rules.
 
 ## Skills
 

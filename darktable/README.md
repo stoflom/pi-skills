@@ -21,7 +21,7 @@ on npm (https://pi.dev/packages/pi-mcp-extension). It bridges any MCP server
 
 *(sources: live config at `~/.pi/agent/mcp.json`; field semantics from the [pi-mcp-extension docs](https://pi.dev/packages/pi-mcp-extension))*
 
-Global config (project-level `.pi/mcp.json` overrides per-server). This machine's
+Global config (project-level `.pi/mcp.json` overrides per-server). Example
 working config:
 
 ```json
@@ -38,8 +38,8 @@ working config:
       "lifecycle": "lazy",
       "args": [
         "--core",
-        "--configdir",  "/home/<user>/.config/darktable-mcp",
-        "--cachedir",   "/home/<user>/.config/darktable-mcp/cache"
+        "--configdir",  "$HOME/.config/darktable-mcp",
+        "--cachedir",   "$HOME/.config/darktable-mcp/cache"
       ]
     }
   }
@@ -54,6 +54,8 @@ Notes:
   the full pipe and can take several seconds.
 - Check with `/mcp` (status), `/mcp darktable` (details + stderr log),
   `/mcp:start darktable`, `/mcp:stop darktable`.
+- pi-mcp-extension passes `args` **verbatim** (no `~`/`$HOME` expansion) — write
+  expanded absolute paths in your real config.
 - Tools appear as `mcp_darktable_render`, `mcp_darktable_module_schema`, etc.
 
 The dedicated `--configdir`/`--cachedir` keep the MCP server from contending with
@@ -72,7 +74,7 @@ Built by default in darktable (CMake option `USE_MCP`, default `ON`; json-glib
 is already a dependency):
 
 ```sh
-cd <darktable source checkout>
+# from the root of your darktable source checkout:
 ./build.sh                                    # full build
 # or just the target:
 cmake -B build . && cmake --build build --target darktable-mcp -j
@@ -158,7 +160,7 @@ server to apply; no rebuild).
 ## 4. Sources
 
 - pi-mcp-extension package page: <https://pi.dev/packages/pi-mcp-extension> (install, mcp.json schema, /mcp commands)
-- This machine's live config: `~/.pi/agent/mcp.json`
+- Live config: `~/.pi/agent/mcp.json`
 - darktable-mcp server docs: `src/mcp/README.md` in the darktable source tree (building, `--core` options, tool reference, limitations)
 
 ## 5. Sanity check
