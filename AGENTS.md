@@ -64,3 +64,4 @@ git add <skill> && git commit -m "<skill>: <what changed>"
 - `gh/` — GitHub CLI usage
 - `llama-local-classify/` — local classifier tasks via codemode `models.classify()`
 - `meld-compare/` — visual file comparison with Meld
+- `tauri-event-capture/` — DOM/IPC event capture from a running Tauri/React app
